@@ -1,0 +1,110 @@
+// Redwave-90s Plymouth Script
+// Retro Webcore Hacker Boot Animation
+// Features: Scrolling boot log, blinking cursor, red-on-black aesthetic.
+
+// Configuration
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+// Assets
+font_msg = "Monospace 12";
+color_red = 1;
+color_green = 0;
+color_blue = 0;
+
+// State
+log_lines = [];
+max_lines = 20;
+line_height = 20;
+screen_width = Window.GetWidth();
+screen_height = Window.GetHeight();
+start_y = screen_height - (max_lines * line_height) - 50;
+
+// Mock boot messages
+messages = [
+    "INIT: SYSTEM CORE LOADED",
+    "MEM: 64TB ALLOCATED",
+    "NET: UPLINK ESTABLISHED (SECURE)",
+    "CRYPTO: KEYS VERIFIED [OK]",
+    "DAEMON: WATCHDOG ACTIVE",
+    "ROOT: ACCESS GRANTED",
+    "MODULE: NVME_CORE [OK]",
+    "MODULE: TCP_IP [OK]",
+    "SCAN: NO THREATS DETECTED",
+    "USER: SPLICER IDENTIFIED",
+    "MODE: ROGUE_AI_ASSIST",
+    "0x004F22 0x9911AA 0xBB2211",
+    "0x112233 0x445566 0x778899",
+    "LOADING KERNEL...",
+    "MOUNTING FILESYSTEMS...",
+    "STARTING INTERFACE...",
+    "EXECUTING BOOT SEQUENCE...",
+    "BYPASSING SECURITY...",
+    "injecting payload...",
+    "connection established."
+];
+
+// Function to add a line to the log
+fun log_message(text) {
+    // Create text image
+    local.image = Image.Text(text, color_red, color_green, color_blue, font_msg);
+    
+    // Shift existing lines up
+    for (i = 0; i < max_lines - 1; i++) {
+        log_lines[i] = log_lines[i+1];
+    }
+    
+    // Add new line at the bottom
+    log_lines[max_lines - 1] = local.image;
+    
+    // Redraw all lines
+    for (i = 0; i < max_lines; i++) {
+        if (log_lines[i]) {
+            local.sprite = Sprite(log_lines[i]);
+            local.sprite.SetX(50); // Left margin
+            local.sprite.SetY(start_y + (i * line_height));
+            local.sprite.SetZ(10);
+        }
+    }
+}
+
+// Progress callback to trigger log updates
+last_progress = 0;
+fun progress_callback (duration, progress) {
+    // Only update log every 5% progress to simulate activity
+    if ((progress - last_progress) > 0.05) {
+        // Pick a random message
+        local.msg_index = Math.Int(Math.Random() * 20); 
+        // Plymouth script random is limited, this is pseudocode logic
+        // We will just cycle through for simplicity in this constrained environment
+        local.msg = messages[Math.Int(progress * 19)];
+        
+        log_message(local.msg);
+        last_progress = progress;
+    }
+}
+
+Plymouth.SetBootProgressFunction(progress_callback);
+
+// Static header
+header_image = Image.Text("NEON MAXIMA // REDWAVE OS v1.0", 1, 0, 0, "Monospace 24");
+header_sprite = Sprite(header_image);
+header_sprite.SetX(screen_width / 2 - header_image.GetWidth() / 2);
+header_sprite.SetY(screen_height / 2 - 200);
+
+// Blinking cursor at the bottom
+cursor_image = Image.Text("_", 1, 0, 0, "Monospace 12");
+cursor_sprite = Sprite(cursor_image);
+cursor_sprite.SetX(50);
+cursor_sprite.SetY(start_y + (max_lines * line_height));
+
+// Simple blink animation
+fun blink_callback () {
+    if (cursor_sprite.GetOpacity() == 1)
+        cursor_sprite.SetOpacity(0);
+    else
+        cursor_sprite.SetOpacity(1);
+}
+
+// Note: Plymouth script loop/timer support varies. 
+// This is a best-effort structural implementation.

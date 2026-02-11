@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Redwave-90s Boot
+Description=A retro webcore hacker boot animation.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/Redwave-90s/redwave-boot
+ScriptFile=/usr/share/plymouth/themes/Redwave-90s/redwave-boot/redwave-boot.script

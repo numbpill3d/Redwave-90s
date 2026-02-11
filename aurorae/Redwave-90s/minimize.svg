@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <g id="active-center">
+    <rect width="20" height="20" fill="#000000"/>
+    <rect x="4" y="14" width="12" height="3" fill="#FF0000"/>
+  </g>
+  <g id="hover-center">
+    <rect width="20" height="20" fill="#220000"/>
+    <rect x="4" y="14" width="12" height="4" fill="#FF3333"/>
+  </g>
+  <g id="pressed-center">
+    <rect width="20" height="20" fill="#000000"/>
+    <rect x="4" y="14" width="12" height="3" fill="#AA0000"/>
+  </g>
+  <g id="inactive-center">
+    <rect width="20" height="20" fill="#000000"/>
+    <rect x="4" y="14" width="12" height="2" fill="#550000"/>
+  </g>
+</svg>
